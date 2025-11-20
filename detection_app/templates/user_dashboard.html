@@ -1,0 +1,450 @@
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>User Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: black;
+            color: #ffffff;
+        }
+
+        .nav-button {
+            transition: transform 0.3s ease, background-color 0.3s ease, border-radius 0.3s ease;
+            background: linear-gradient(to right, #FF0000, #8B0000, #000000);
+            border-radius: 0.5rem;
+        }
+
+        .nav-button:hover {
+            transform: scale(1.1);
+            background: linear-gradient(to right, #000000, #8B0000, #FF0000);
+            animation: pull 0.3s ease-out;
+            border-radius: 0.25rem;
+        }
+
+        .navbar {
+            animation: slideIn 1s ease-out;
+            background: #101010;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pull {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        .greeting {
+            background: linear-gradient(to right, #8b5cf6, #ec4899, #f43f5e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        section {
+            padding: 4rem 0;
+            margin-top: 5rem;
+        }
+
+        .content {
+            background: linear-gradient(to right, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            margin-top: 2rem;
+        }
+
+        .content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .content p {
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+        }
+
+        .video-frame {
+            margin-top: 2rem;
+            border: 2px solid #8b5cf6;
+            border-radius: 10px;
+            overflow: hidden;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 50;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: rgba(30, 41, 59, 0.8);
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .navbar-logo {
+            width: 100px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .realdetection {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #video-form {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-frame {
+            margin-top: 20px;
+            border: 2px solid #8b5cf6;
+            border-radius: 10px;
+            overflow: hidden;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .inputtypes {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .inputtypes h2 {
+            color: black;
+        }
+        .maindiv{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <header class="flex justify-between items-center mb-12 navbar">
+            <div class="flex items-center">
+                <img alt="Logo" class="mr-4 navbar-logo h-14 w-14" src="{% static 'img/logo4.webp' %}" />
+                <h1 class="text-2xl font-bold greeting">
+                    Welcome back, {{ user.name }}!
+                </h1>
+            </div>
+            <nav>
+                <ul class="flex space-x-4">
+                    <li>
+                        <a class="nav-button text-white py-2 px-4" href="#" id="profile-button">
+                            P
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-button text-white py-2 px-4" href="{% url 'home' %}">
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main class="mt-40 maindiv">
+
+            <h1 class="text-3xl font-bold mb-8 text-center">FEED THE INPUT TO DETECT THE HOSTILE BEHAVIOUR</h1>
+            <div class="inputtypes space-x-4">
+
+
+                <!-- Image Upload -->
+                <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md mb-6">
+                    <h2 class="text-xl font-semibold mb-4">Upload Image</h2>
+                    <form id="imageForm" enctype="multipart/form-data" class="space-y-4" method="POST">
+                        {% csrf_token %}
+                        <input type="file" name="image" accept="image/*" required
+                            class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        <button type="submit"
+                            class="w-full bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition duration-300">Detect</button>
+                    </form>
+                    
+                </div>
+
+                <!-- Video Upload -->
+                <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md mb-6">
+                    <h2 class="text-xl font-semibold mb-4">Upload Video</h2>
+                    <form id="videoForm" enctype="multipart/form-data" class="space-y-4">
+                        {% csrf_token %}
+                        <input type="file" name="video" accept="video/*" required
+                            class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        <button type="submit"
+                            class="w-full bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition duration-300">Detect</button>
+                    </form>
+                    
+                </div>
+
+                <!-- Live Camera Feed -->
+                <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+                    <h2 class="text-xl font-semibold mb-4">Live Camera Feed</h2>
+                    <button id="startCamera" class="w-full bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition duration-300">Start Camera</button>
+                    <button id="stopCamera" class="w-full bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600 transition duration-300 mt-4 hidden">Stop Camera</button>
+                    
+                </div>
+            </div>
+            <div id="framemain"  class="border-2 mx-4 p-2 px-4" style="width: 60%;">
+                <h1 id="outputImageHeading1" class="mt-6 text-2xl font-awesome hidden ">Processed Image</h1>
+                <img id="outputImage" src="" alt="Processed Image" class="mt-4 w-full hidden border-2">
+                <h1 id="outputImageHeading2" class="mt-6 text-2xl font-awesome hidden">Processed video</h1>
+                <img id="videoStream" src="" alt="Processed Video Stream" class="mt-4 w-full hidden border-2">
+                <h1 id="outputImageHeading3" class="mt-6 text-2xl font-awesome hidden">Live Video</h1>
+                <img id="cameraFeed" src="" alt="Live Camera Feed" class="mt-4 w-full hidden border-2">
+            </div>
+        </main>
+        <div class="modal" id="profileModal">
+            <div class="modal-content">
+                <span class="close" id="close-profile">×</span>
+                <div class="profile-content">
+                    <h3 class="text-2xl font-bold mb-4">User  Profile</h3>
+                    <p class="text-lg">
+                        <strong>Username:</strong> {{ user.name }}  <!-- Dynamically display username -->
+                    </p>
+                    <p class="text-lg">
+                        <strong>Email:</strong> {{ user.email }}  <!-- Dynamically display email -->
+                    </p>
+                    <p class="text-lg">
+                        <strong>Creation Date:</strong> {{ user.service_creation_date }}  <!-- Dynamically display creation date -->
+                    </p>
+                </div>
+            </div>
+        </div>
+        <script>
+
+document.getElementById('profile-button').addEventListener('click', function() {
+            var profileModal = document.getElementById('profileModal');
+            profileModal.style.display = "block";
+        });
+
+        document.getElementById('close-profile').addEventListener('click', function() {
+            var profileModal = document.getElementById('profileModal');
+            profileModal.style.display = "none";
+        });
+
+        window.onclick = function(event) {
+            var profileModal = document.getElementById('profileModal');
+            if (event.target == profileModal) {
+                profileModal.style.display = "none";
+            }
+        }
+            // Function to get the CSRF token from cookies
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        // Does this cookie string begin with the name we want?
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+
+            const csrftoken = getCookie('csrftoken');
+
+            // Image Form Submission
+            document.getElementById('imageForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                formData.append('email', '{{ user.email }}');
+
+                const response = await fetch('/process_image/', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': csrftoken, // Include CSRF token in headers
+                    },
+                });
+                const result = await response.json();
+                if (result.output_image) {
+
+                    document.getElementById('outputImage').src = result.output_image;
+                    document.getElementById('outputImage').classList.remove('hidden');
+                    document.getElementById('outputImageHeading1').classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('videoForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // Get the CSRF token
+                const csrftoken = getCookie('csrftoken');
+
+                // Submit the form data via POST request
+                const formData = new FormData(e.target);
+                formData.append('email', '{{ user.email }}');
+                const response = await fetch('/process_video/', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                    },
+                });
+
+                if (response.ok) {
+                    // Start displaying the video stream
+                    document.getElementById('videoStream').src = '/process_video_stream/';
+                    document.getElementById('videoStream').classList.remove('hidden');
+                    document.getElementById('outputImageHeading2').classList.remove('hidden');
+                } else {
+                    console.error('Error:', await response.json());
+                }
+            });
+
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+
+            let cameraActive = false; // Track whether the camera is active
+let cameraStreamUrl = ''; // Store the camera stream URL
+
+// Start Camera
+document.getElementById('startCamera').addEventListener('click', () => {
+    if (!cameraActive) {
+        cameraActive = true;
+
+        // Show the stop button and hide the start button
+        document.getElementById('startCamera').classList.add('hidden');
+        document.getElementById('stopCamera').classList.remove('hidden');
+
+        // Start the camera feed
+        
+        const email = '{{ user.email }}';
+        const cameraStreamUrl = `/live_camera_feed/?email=${encodeURIComponent(email)}`;
+        document.getElementById('cameraFeed').src = cameraStreamUrl;
+        document.getElementById('cameraFeed').classList.remove('hidden');
+        document.getElementById('outputImageHeading3').classList.remove('hidden');
+    }
+});
+
+// Stop Camera
+document.getElementById('stopCamera').addEventListener('click', async () => {
+    if (cameraActive) {
+        cameraActive = false;
+
+        // Hide the stop button and show the start button
+        document.getElementById('stopCamera').classList.add('hidden');
+        document.getElementById('startCamera').classList.remove('hidden');
+
+        // Clear the camera feed
+        document.getElementById('cameraFeed').src = '';
+        document.getElementById('cameraFeed').classList.add('hidden');
+        document.getElementById('outputImageHeading3').classList.remove('hidden');
+
+        // Notify the backend to stop the camera
+        await fetch('/stop_camera/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+            },
+        });
+    }
+});
+
+
+        </script>
+</body>
+
+</html>

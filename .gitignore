@@ -1,0 +1,9 @@
+detection_app/credentials.json
+venv
+__pycache__/
+*.pyc
+media/
+footages/
+*.pt
+*.pth
+violence_alerts.log

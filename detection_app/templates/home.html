@@ -1,0 +1,656 @@
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>
+        Home Page
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: black;
+            color: #ffffff;
+        }
+
+        .nav-button {
+            transition: transform 0.3s ease, background-color 0.3s ease, border-radius 0.3s ease;
+            background: linear-gradient(to right, #FF0000, #8B0000, #000000);
+            border-radius: 0.5rem;
+        }
+
+        .nav-button:hover {
+            transform: scale(1.1);
+            background: linear-gradient(to right, #000000, #8B0000, #FF0000);
+            animation: pull 0.3s ease-out;
+            border-radius: 0.25rem;
+        }
+
+        .navbar {
+            animation: slideIn 1s ease-out;
+            background: #101010;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pull {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 50;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: rgba(30, 41, 59, 0.8);
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            float: left;
+            font-size: 28px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .register-content,
+        .login-content {
+            margin-top: 5px;
+        }
+
+        .modal-button {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            background: linear-gradient(to right, #FF0000, #8B0000, #000000);
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .modal-button:hover {
+            transform: scale(1.1);
+            background: linear-gradient(to right, #000000, #8B0000, #FF0000);
+        }
+
+        section {
+            padding: 4rem 0;
+            margin-top: 5rem;
+            width: 100%;
+            height: 100vh;
+
+        }
+
+        #home {
+            display: flex;
+            flex-direction: row;
+            height: 100%;
+            width: 100%;
+            padding: 20px;
+            padding-bottom: 50px;
+
+
+        }
+
+        .left {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .home-content {
+
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            align-items: center;
+
+
+
+
+        }
+
+        .aboutus {
+            width: 100%;
+            height: 100vh;
+        }
+
+        .aboutus-content {
+            width: 100%;
+            align-items: center;
+            padding-right: 100px;
+            padding-left: 100px;
+        }
+
+
+
+
+        .form-input {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0.25rem;
+            border: 1px solid #ccc;
+            transition: all 0.3s ease;
+            color: black;
+        }
+
+        .form-input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0.25rem;
+            border: 1px solid #ccc;
+            transition: all 0.3s ease;
+            color: black;
+        }
+
+        .form-select:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+
+        .form-button {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            background: linear-gradient(to right, #FF0000, #8B0000, #000000);
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 10px 0;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .form-button:hover {
+            transform: scale(1.1);
+            background: linear-gradient(to right, #000000, #8B0000, #FF0000);
+        }
+
+
+        .slider {
+            position: relative;
+            overflow: hidden;
+            width: 80%;
+
+            max-width: 600px;
+
+            height: 400px;
+
+            margin: 0 auto;
+
+        }
+
+        .slider img {
+            position: absolute;
+            width: 100%;
+
+            height: 100%;
+            transition: transform 1s ease;
+
+        }
+
+        .navbar-logo {
+            width: 100px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .try-now-button {
+            background: linear-gradient(to right, #000000, #8B0000, #FF0000);
+
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 20px;
+            display: inline-block;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .try-now-button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(to right, #000000, #8B0000, #FF0000);
+
+        }
+
+        section {
+            padding: 2rem 0;
+
+            margin-top: 2rem;
+
+        }
+
+        .container {
+            background-color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container px-4 py-8">
+        <header class="flex justify-between items-center mb-12 navbar">
+            <div class="flex items-center">
+                <img alt="Logo" class="mr-4 navbar-logo h-14 w-14" src="{% static 'img/logo4.webp' %}" />
+
+
+            </div>
+            <nav>
+                <div class="md:hidden">
+                    <button class="text-white focus:outline-none" id="menu-button">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+                <ul class="hidden md:flex space-x-4" id="menu">
+                    <li>
+                        <a class="nav-button text-white py-2 px-4" href="#home">Home</a>
+                    </li>
+                    <li>
+                        <a class="nav-button text-white py-2 px-4" href="#aboutus">About Us</a>
+                    </li>
+                    <li>
+                        <a class="nav-button text-white py-2 px-4" href="#" id="register-button">Register</a>
+                    </li>
+                    <li>
+                        <a class="nav-button text-white py-2 px-4" href="#" id="login-button">Login</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main class="text-center">
+            {% if messages %}
+            <div class="alert alert-success" id="success-message">
+                {% for message in messages %}
+                <p class="text-green-500">{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if error %}
+            <div class="alert alert-danger text-red-500" id="error-message">
+                <p>{{ error }}</p>
+            </div>
+            {% endif %}
+            <section id="home">
+                <div class="left">
+
+                    <h2 class="text-5xl mb-4 font-bold ">Welcome to Threat<span style="color: #FF0000;">E</span>ye </h2>
+                    <p class="text-xl px-8">Leveraging the power of Artificial Intelligence and Machine Learning to
+                        create a safer world where threats are identified instantly and violent activities are monitored
+                        in real time.</p>
+                    <a href="#" id="register-buttontry" class="try-now-button">Try Now</a>
+                </div>
+                <div class="home-content">
+                    <div class="slider" id="slider">
+                        <img alt="Image 1" src="{% static 'img/logo4.webp' %}" style="transform: translateX(0);" />
+                        <img alt="Image 1" src="{% static 'img/img2.png' %}" style="transform: translateX(100%);" />
+                        <img alt="Image 1" src="{% static 'img/output_carfire.png' %}"
+                            style="transform: translateX(100%);" />
+                        <img alt="Image 2" src="{% static 'img/img5.png' %}" style="transform: translateX(100%);" />
+                        <img alt="Image 3" src="{% static 'img/img6.webp' %}" style="transform: translateX(100%);" />
+                        <img alt="Image 4" src="{% static 'img/img4.jpg' %}" style="transform: translateX(100%);" />
+                        <img alt="Image 4" src="{% static 'img/image.jpg' %}" style="transform: translateX(100%);" />
+
+
+                    </div>
+
+                </div>
+            </section>
+            <section id="aboutus" class="py-0 bg-gradient-to-b from-gray-900 to-gray-800 text-white">
+                <div class="container mx-auto px-4">
+                    <!-- Heading -->
+                    <h2 class="text-4xl md:text-5xl font-bold text-center mb-8 tracking-tight animate-fade-in-down">
+                        About Us
+                    </h2>
+
+                    <!-- Content -->
+                    <div style="background: #101010;"
+                        class="aboutus-content max-w-5xl mx-auto  bg-opacity-50 rounded-lg shadow-lg p-8 md:p-12">
+                        <!-- Subheading -->
+                        <h3 class="text-2xl md:text-3xl font-semibold mb-6  animate-fade-in-up">
+                            Hostile Violence Detection
+                        </h3>
+
+                        <!-- Paragraphs -->
+                        <p class="text-lg md:text-xl leading-relaxed mb-6 animate-fade-in-up delay-100">
+                            Our Violence Detection System leverages state-of-the-art AI to revolutionize safety in
+                            streets, schools, and public spaces. By analyzing video feeds in real-time, it identifies
+                            violent activities instantly, delivering actionable alerts to authorities for rapid
+                            response—because every second counts.
+                        </p>
+                        <p class="text-lg md:text-xl leading-relaxed mb-6 animate-fade-in-up delay-200">
+                            Equipped with high-definition cameras and advanced algorithms, our system seamlessly
+                            integrates with existing security setups. It’s not just technology—it’s a shield, designed
+                            to detect suspicious behavior with precision and adapt to diverse environments effortlessly.
+                        </p>
+                        <p class="text-lg md:text-xl leading-relaxed animate-fade-in-up delay-300">
+                            With this system, communities gain more than security—they gain peace of mind. We’re
+                            committed to creating safer spaces by empowering proactive prevention and swift action
+                            against potential threats.
+                        </p>
+
+                        <!-- Call-to-Action Button (Optional) -->
+                        <div class="mt-8 text-center">
+                            <a href="#contact"
+                                class="inline-block px-6 py-3 text-white font-semibold  hover:bg-purple-700 transition-transform transform hover:scale-105"
+                                style="background: linear-gradient(to right, #000000, #8B0000, #FF0000); border-radius: 5px;">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom CSS for Animations -->
+                <style>
+                    @keyframes fadeInDown {
+                        from {
+                            opacity: 0;
+                            transform: translateY(-20px);
+                        }
+
+                        to {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                    }
+
+                    @keyframes fadeInUp {
+                        from {
+                            opacity: 0;
+                            transform: translateY(20px);
+                        }
+
+                        to {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                    }
+
+                    .animate-fade-in-down {
+                        animation: fadeInDown 0.8s ease-out;
+                    }
+
+                    .animate-fade-in-up {
+                        animation: fadeInUp 0.8s ease-out;
+                    }
+
+                    .delay-100 {
+                        animation-delay: 0.1s;
+                    }
+
+                    .delay-200 {
+                        animation-delay: 0.2s;
+                    }
+
+                    .delay-300 {
+                        animation-delay: 0.3s;
+                    }
+                    .toggle-button {
+            background: none;
+            border: none;
+            color: #8b5cf6;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        .register-content{
+            text-align: center;
+            width: 450px !important;
+            max-width: 100%;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+                </style>
+            </section>
+        </main>
+    </div>
+
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <h1 class="title">Registration</h1>
+            <span class="close" id="close-register">×</span>
+            <div class="register-content">
+                <form method="POST" action="{% url 'register' %}">
+                    {% csrf_token %}
+                    <input class="form-input" name="name" placeholder="Full Name" type="text" required />
+                    <input class="form-input" name="email" placeholder="Email" type="email" required />
+                    <input class="form-input" name="phoneno" placeholder="Phone No" type="tel" required />
+                    <input class="form-input" name="password" placeholder="Create Password" type="password" required />
+                    <input class="form-input" name="address" placeholder="Address" type="text" required />
+
+                    <input class="form-input" name="details" placeholder="Details" type="text" />
+                    <button class="form-button" type="submit">Register</button>
+                </form>
+                <button class="toggle-button" id="toggle-to-login">Already have an account? Login here</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <h1 class="title">Login</h1>
+            <span class="close" id="close-login">×</span>
+            <div class="login-content">
+                <form method="POST" action="{% url 'login' %}">
+                    {% csrf_token %}
+                    <input class="form-input" name="username" placeholder="Email" type="text" required />
+                    <input class="form-input" name="password" placeholder="Password" type="password" required />
+                    <button class="form-button" type="submit">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal" id="myModal">
+        <div class="modal-content">
+            <span class="close" id="close-button">×</span>
+            <div>
+                <a class="modal-button text-white block" href="#home">Home</a>
+            </div>
+            <div>
+                <a class="modal-button text-white block" href="#aboutus">About Us</a>
+            </div>
+            <div>
+                <a class="modal-button text-white block" href="#" id="register-button-modal">Register</a>
+            </div>
+            <div>
+                <a class="modal-button text-white block" href="#" id="login-button-modal">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+ const toggleButton = document.getElementById('toggle-to-login');
+        
+
+        toggleButton.addEventListener('click', function() {
+            var loginModal = document.getElementById('loginModal');
+            loginModal.style.display = "block";
+        });
+
+        document.getElementById('menu-button').addEventListener('click', function () {
+            var modal = document.getElementById('myModal');
+            modal.style.display = "block";
+        });
+
+        document.getElementById('close-button').addEventListener('click', function () {
+            var modal = document.getElementById('myModal');
+            modal.style.display = "none";
+        });
+
+        document.querySelector('a[href="#aboutus"]').addEventListener('click', function (event) {
+            event.preventDefault();
+            const targetSection = document.getElementById('aboutus');
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        window.onclick = function (event) {
+            var modal = document.getElementById('myModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        document.getElementById('login-button').addEventListener('click', function () {
+            var loginModal = document.getElementById('loginModal');
+            loginModal.style.display = "block";
+        });
+
+        document.getElementById('close-login').addEventListener('click', function () {
+            var loginModal = document.getElementById('loginModal');
+            loginModal.style.display = "none";
+        });
+
+        window.onclick = function (event) {
+            var loginModal = document.getElementById('loginModal');
+            if (event.target == loginModal) {
+                loginModal.style.display = "none";
+            }
+        }
+
+        document.getElementById('register-button').addEventListener('click', function () {
+            var registerModal = document.getElementById('registerModal');
+            registerModal.style.display = "block";
+        });
+        document.getElementById('register-buttontry').addEventListener('click', function () {
+            var registerModal = document.getElementById('registerModal');
+            registerModal.style.display = "block";
+        });
+
+        document.getElementById('close-register').addEventListener('click', function () {
+            var registerModal = document.getElementById('registerModal');
+            registerModal.style.display = "none";
+        });
+
+        window.onclick = function (event) {
+            var registerModal = document.getElementById('registerModal');
+            if (event.target == registerModal) {
+                registerModal.style.display = "none";
+            }
+        }
+
+        document.getElementById('login-button-modal').addEventListener('click', function () {
+            var modal = document.getElementById('myModal');
+            modal.style.display = "none";
+            var loginModal = document.getElementById('loginModal');
+            loginModal.style.display = "block";
+        });
+
+        document.getElementById('register-button-modal').addEventListener('click', function () {
+            var modal = document.getElementById('myModal');
+            modal.style.display = "none";
+            var registerModal = document.getElementById('registerModal');
+            registerModal.style.display = "block";
+        });
+
+
+        let currentIndex = 0;
+        const images = document.querySelectorAll('.slider img');
+        const totalImages = images.length;
+
+        function showNextImage() {
+            images[currentIndex].style.transform = 'translateX(-100%)';
+            currentIndex = (currentIndex + 1) % totalImages;
+            images[currentIndex].style.transform = 'translateX(0)';
+        }
+
+        setInterval(showNextImage, 2000);
+
+
+        window.onload = function () {
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
+
+            if (successMessage) {
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 7000);
+            }
+
+            if (errorMessage) {
+                setTimeout(() => {
+                    errorMessage.style.display = 'none';
+                }, 2000);
+            }
+        };
+    </script>
+</body>
+
+</html>
